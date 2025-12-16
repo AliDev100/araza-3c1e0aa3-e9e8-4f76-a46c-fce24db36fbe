@@ -5,9 +5,10 @@ import { TasksService } from './tasks.service';
 import { TasksController } from './tasks.controller';
 import { Organization } from '../entities/organization.entity';
 import { AuditLog } from '../entities/audit-log.entity';
+import { UsersModule } from '../users/users.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Task, Organization, AuditLog])],
+  imports: [TypeOrmModule.forFeature([Task, Organization, AuditLog]), UsersModule],
   providers: [TasksService],
   controllers: [TasksController]
 })

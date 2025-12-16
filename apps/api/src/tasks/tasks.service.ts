@@ -2,7 +2,7 @@ import { Injectable, ForbiddenException, NotFoundException } from '@nestjs/commo
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Task } from '../entities/task.entity';
-import { CreateTaskDto, UpdateTaskDto } from '@secure-rbac/data';
+import { CreateTaskDto, UpdateTaskDto } from '@secure-rbac/data/lib/dtos';
 import { User } from '../entities/user.entity';
 import { Organization } from '../entities/organization.entity';
 import { AuditLog } from '../entities/audit-log.entity';
@@ -27,7 +27,7 @@ export class TasksService {
       createdBy: user
     } as any);
     const saved = await this.repo.save(task);
-    await this.auditRepo.save({ userId: user.id, action: 'create', resource: 'task', resourceId: saved.id } as any);
+    await this.auditRepo.save({ userId: user.id, action: 'create', resource: 'task', resourceId: (saved as any).id } as any);
     return saved;
   }
 
@@ -47,7 +47,7 @@ export class TasksService {
     }
     Object.assign(task, dto as any);
     const saved = await this.repo.save(task);
-    await this.auditRepo.save({ userId: user.id, action: 'update', resource: 'task', resourceId: saved.id } as any);
+    await this.auditRepo.save({ userId: user.id, action: 'update', resource: 'task', resourceId: (saved as any).id } as any);
     return saved;
   }
 

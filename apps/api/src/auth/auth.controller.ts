@@ -1,6 +1,6 @@
 import { Body, Controller, Post, UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LoginDto } from '@secure-rbac/data';
+import { LoginDto } from '@secure-rbac/data/lib/dtos';
 
 @Controller('auth')
 export class AuthController {
