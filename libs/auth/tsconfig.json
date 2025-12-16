@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "../../dist/libs/auth",
+    "rootDir": "src",
+    "module": "commonjs",
+    "target": "es2019",
+    "esModuleInterop": true
+  },
+  "include": ["src/**/*"]
+}

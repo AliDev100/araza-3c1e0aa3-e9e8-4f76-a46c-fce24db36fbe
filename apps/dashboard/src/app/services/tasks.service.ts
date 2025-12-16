@@ -1,19 +1,24 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class TasksService {
   constructor(private http: HttpClient) {}
 
-  async list() {
-    return this.http.get<any[]>('/api/tasks').toPromise();
+  list(): Observable<any[]> {
+    return this.http.get<any[]>('/api/tasks');
   }
 
-  async create(payload: { title: string; category: string }) {
-    return this.http.post('/api/tasks', payload).toPromise();
+  create(payload: { title: string; category: string }) {
+    return this.http.post('/api/tasks', payload);
   }
 
-  async delete(id: string) {
-    return this.http.delete(`/api/tasks/${id}`).toPromise();
+  delete(id: string) {
+    return this.http.delete(`/api/tasks/${id}`);
+  }
+
+  reorder(ids: string[]) {
+    return this.http.post('/api/tasks/reorder', { ids });
   }
 }

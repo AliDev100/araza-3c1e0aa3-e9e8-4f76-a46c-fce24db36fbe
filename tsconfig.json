@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "libs/data" },
+    { "path": "libs/auth" },
+    { "path": "apps/api" }
+  ]
+}

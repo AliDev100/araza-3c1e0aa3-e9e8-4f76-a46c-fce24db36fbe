@@ -1,4 +1,15 @@
 import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <h1>Secure RBAC Dashboard</h1>
+    <app-login></app-login>
+    <app-tasks></app-tasks>
+  `
+})
+export class AppComponent {}
+import { Component } from '@angular/core';
 import { AuthService } from './services/auth.service';
 
 @Component({

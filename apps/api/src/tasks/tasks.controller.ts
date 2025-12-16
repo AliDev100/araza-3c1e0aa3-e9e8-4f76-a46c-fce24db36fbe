@@ -36,4 +36,11 @@ export class TasksController {
     const user = await this.users.findById(req.user.id);
     return this.svc.delete(id, user as any);
   }
+
+  @Post('reorder')
+  @Permissions('task.reorder')
+  async reorder(@Body('ids') ids: string[], @Request() req: any) {
+    const user = await this.users.findById(req.user.id);
+    return this.svc.reorder(ids || [], user as any);
+  }
 }

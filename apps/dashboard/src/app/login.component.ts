@@ -4,6 +4,31 @@ import { AuthService } from './services/auth.service';
 @Component({
   selector: 'app-login',
   template: `
+    <div>
+      <h2>Login</h2>
+      <form (submit)="login($event)">
+        <input name="email" placeholder="email" />
+        <input name="password" type="password" placeholder="password" />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  `
+})
+export class LoginComponent {
+  constructor(private auth: AuthService) {}
+  login(e: Event) {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const data = new FormData(form);
+    this.auth.login({ email: String(data.get('email')), password: String(data.get('password')) }).subscribe();
+  }
+}
+import { Component } from '@angular/core';
+import { AuthService } from './services/auth.service';
+
+@Component({
+  selector: 'app-login',
+  template: `
     <div class="max-w-md">
       <form (ngSubmit)="submit()" class="bg-white p-4 rounded shadow">
         <label class="block mb-2">Email

@@ -4,6 +4,7 @@ import { User } from './entities/user.entity';
 import { Organization } from './entities/organization.entity';
 import { Task } from './entities/task.entity';
 import { AuditLog } from './entities/audit-log.entity';
+import { Role, TaskCategory, TaskStatus } from '@secure-rbac/data';
 import * as bcrypt from 'bcrypt';
 
 async function run() {
@@ -21,16 +22,16 @@ async function run() {
   const org = orgRepo.create({ name: 'Default Org' });
   await orgRepo.save(org);
 
-  const owner = userRepo.create({ email: 'owner@example.com', passwordHash: await bcrypt.hash('password', 10), role: 'Owner', organization: org });
+  const owner = userRepo.create({ email: 'owner@example.com', passwordHash: await bcrypt.hash('password', 10), role: Role.Owner, organization: org });
   await userRepo.save(owner);
 
-  const admin = userRepo.create({ email: 'admin@example.com', passwordHash: await bcrypt.hash('password', 10), role: 'Admin', organization: org });
+  const admin = userRepo.create({ email: 'admin@example.com', passwordHash: await bcrypt.hash('password', 10), role: Role.Admin, organization: org });
   await userRepo.save(admin);
 
-  const viewer = userRepo.create({ email: 'viewer@example.com', passwordHash: await bcrypt.hash('password', 10), role: 'Viewer', organization: org });
+  const viewer = userRepo.create({ email: 'viewer@example.com', passwordHash: await bcrypt.hash('password', 10), role: Role.Viewer, organization: org });
   await userRepo.save(viewer);
 
-  const t1 = taskRepo.create({ title: 'Sample Task', description: 'Seeded task', category: 'Work', status: 'Todo', organization: org, createdBy: owner });
+  const t1 = taskRepo.create({ title: 'Sample Task', description: 'Seeded task', category: TaskCategory.Work, status: TaskStatus.Todo, organization: org, createdBy: owner });
   await taskRepo.save(t1);
 
   console.log('Seeded');

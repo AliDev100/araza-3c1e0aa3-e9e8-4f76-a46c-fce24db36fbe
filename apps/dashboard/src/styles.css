@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html, body { height: 100%; margin: 0; }
+app-root { display: block; padding: 16px; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 html, body, app-root { height: 100%; }
 body { @apply bg-gray-50 text-gray-900; }
 

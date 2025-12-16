@@ -1,5 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+@Injectable()
+export class AuthService {
+  constructor(private http: HttpClient) {}
+  login(payload: {email:string,password:string}): Observable<any> {
+    return this.http.post('/api/auth/login', payload).pipe(tap((r:any)=>{
+      if (r?.accessToken) localStorage.setItem('accessToken', r.accessToken);
+      if (r?.refreshToken) localStorage.setItem('refreshToken', r.refreshToken);
+    }));
+  }
+  getToken(){return localStorage.getItem('accessToken');}
+}
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

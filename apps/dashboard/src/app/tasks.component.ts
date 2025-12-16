@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TasksService } from './services/tasks.service';
 import { AuthService } from './services/auth.service';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-tasks',
@@ -15,8 +16,9 @@ import { AuthService } from './services/auth.service';
         </select>
         <button (click)="create()" class="bg-green-600 text-white px-3 rounded">Add</button>
       </div>
-      <ul>
-        <li *ngFor="let t of tasks" class="p-2 border-b flex justify-between items-center">
+
+      <div cdkDropList (cdkDropListDropped)="drop($event)">
+        <div *ngFor="let t of tasks" cdkDrag class="p-2 border-b flex justify-between items-center">
           <div>
             <div class="font-semibold">{{ t.title }}</div>
             <div class="text-sm text-gray-600">{{ t.description }}</div>
@@ -24,8 +26,12 @@ import { AuthService } from './services/auth.service';
           <div class="flex gap-2">
             <button (click)="delete(t.id)" class="text-red-600">Delete</button>
           </div>
-        </li>
-      </ul>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <canvas baseChart [data]="chartData" [options]="chartOptions"></canvas>
+      </div>
     </div>
   `
 })
@@ -33,26 +39,32 @@ export class TasksComponent implements OnInit {
   tasks: any[] = [];
   title = '';
   category = 'Work';
+  chartData: any = { labels: [], datasets: [{ data: [] }] };
+  chartOptions = { responsive: true };
 
   constructor(private svc: TasksService, public auth: AuthService) {}
 
-  ngOnInit() {
-    this.load();
+  ngOnInit() { this.load(); }
+
+  load() {
+    this.svc.list().subscribe((r: any[]) => {
+      this.tasks = r || [];
+      const counts = this.tasks.reduce((acc: any, t: any) => { acc[t.status] = (acc[t.status] || 0) + 1; return acc; }, {});
+      this.chartData.labels = Object.keys(counts);
+      this.chartData.datasets[0].data = Object.values(counts);
+    });
   }
 
-  async load() {
-    this.tasks = await this.svc.list();
-  }
-
-  async create() {
+  create() {
     if (!this.title) return;
-    await this.svc.create({ title: this.title, category: this.category });
-    this.title = '';
-    await this.load();
+    this.svc.create({ title: this.title, category: this.category }).subscribe(()=>{ this.title=''; this.load(); });
   }
 
-  async delete(id: string) {
-    await this.svc.delete(id);
-    await this.load();
+  delete(id: string) { this.svc.delete(id).subscribe(()=>this.load()); }
+
+  drop(e: CdkDragDrop<string[]>){
+    moveItemInArray(this.tasks, e.previousIndex, e.currentIndex);
+    const ids = this.tasks.map(t => t.id);
+    this.svc.reorder(ids).subscribe();
   }
 }
