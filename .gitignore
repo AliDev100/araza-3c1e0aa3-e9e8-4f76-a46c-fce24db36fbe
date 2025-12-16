@@ -1,0 +1,8 @@
+node_modules/
+dist/
+apps/api/dist/
+apps/api/var/
+*.log
+.env
+.env.*
+db.sqlite

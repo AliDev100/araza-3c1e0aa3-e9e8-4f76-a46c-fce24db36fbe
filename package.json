@@ -1,0 +1,15 @@
+{
+  "name": "secure-rbac-task",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "bootstrap": "npm install",
+    "start:api": "npm --prefix ./apps/api run start:dev",
+    "start:dashboard": "echo 'Start dashboard with Angular CLI'",
+    "start": "npm run start:api"
+  }
+}
