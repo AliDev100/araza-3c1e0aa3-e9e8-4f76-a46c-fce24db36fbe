@@ -17,15 +17,28 @@ export class AuthService {
   ) {}
 
   async validateUser(email: string, pass: string) {
-    const user = await this.users.findByEmail(email);
-    if (!user) return null;
-    const ok = await bcrypt.compare(pass, user.passwordHash);
-    if (!ok) return null;
-    return user;
+    try {
+      console.log('AuthService.validateUser for', email);
+      const user = await this.users.findByEmail(email);
+      if (!user) {
+        console.log('AuthService.validateUser: user not found', email);
+        return null;
+      }
+      const ok = await bcrypt.compare(pass, user.passwordHash);
+      if (!ok) {
+        console.log('AuthService.validateUser: invalid password for', email);
+        return null;
+      }
+      return user;
+    } catch (err) {
+      console.error('AuthService.validateUser error for', email, err);
+      throw err;
+    }
   }
 
   private signPayload(user: any) {
-    const payload = { sub: user.id, email: user.email, role: user.role, orgId: user.organization.id };
+    const orgId = user.organization ? (user.organization.id || (user.organization as any).orgId) : (user.orgId || null);
+    const payload = { sub: user.id, email: user.email, role: user.role, orgId };
     return this.jwt.sign(payload, { expiresIn: process.env.JWT_EXP || '1h' });
   }
 
@@ -36,7 +49,12 @@ export class AuthService {
     const days = process.env.REFRESH_EXP_DAYS ? Number(process.env.REFRESH_EXP_DAYS) : 7;
     exp.setDate(exp.getDate() + days);
     const rt = this.rtRepo.create({ tokenHash, user, expiresAt: exp } as any);
-    await this.rtRepo.save(rt);
+    try {
+      await this.rtRepo.save(rt);
+    } catch (err) {
+      console.error('AuthService.createRefreshToken error saving token', err);
+      throw err;
+    }
     // return a composed token including user id for validation: <userId>:<tokenRaw>
     return `${user.id}:${tokenRaw}`;
   }
@@ -73,8 +91,14 @@ export class AuthService {
   }
 
   async login(user: any) {
-    const accessToken = this.signPayload(user);
-    const refreshToken = await this.createRefreshToken(user);
-    return { accessToken, refreshToken };
+    try {
+      console.log('AuthService.login for', user?.email);
+      const accessToken = this.signPayload(user);
+      const refreshToken = await this.createRefreshToken(user);
+      return { accessToken, refreshToken };
+    } catch (err) {
+      console.error('AuthService.login error for', user?.email, err);
+      throw err;
+    }
   }
 }

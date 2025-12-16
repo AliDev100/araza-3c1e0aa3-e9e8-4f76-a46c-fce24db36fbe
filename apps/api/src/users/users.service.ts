@@ -22,4 +22,12 @@ export class UsersService {
     const user = this.repo.create({ email, passwordHash: hash, role: role as any, organization: org });
     return this.repo.save(user);
   }
+
+  async createViewer(email: string, password: string) {
+    // create viewer under default org (first org)
+    const org = await this.repo.manager.getRepository(Organization).findOne({ where: {} });
+    const hash = await bcrypt.hash(password, 10);
+    const user = this.repo.create({ email, passwordHash: hash, role: 'Viewer' as any, organization: org });
+    return this.repo.save(user);
+  }
 }

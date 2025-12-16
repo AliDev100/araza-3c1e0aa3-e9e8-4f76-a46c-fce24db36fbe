@@ -2,9 +2,9 @@ import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards, Request } f
 import { TasksService } from './tasks.service';
 import { UsersService } from '../users/users.service';
 import { CreateTaskDto, UpdateTaskDto } from '@secure-rbac/data';
-import { JwtAuthGuard, RolesGuard, PermissionsGuard, Roles, Permissions } from '@secure-rbac/auth';
+import { JwtAuthGuard, Roles, Permissions } from '@secure-rbac/auth';
 
-@UseGuards(JwtAuthGuard, RolesGuard, PermissionsGuard)
+@UseGuards(JwtAuthGuard)
 @Controller('tasks')
 export class TasksController {
   constructor(private svc: TasksService, private users: UsersService) {}

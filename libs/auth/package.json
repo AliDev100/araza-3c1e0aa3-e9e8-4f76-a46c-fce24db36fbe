@@ -1,0 +1,13 @@
+{
+  "name": "@secure-rbac/auth",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@nestjs/common": "^9.0.0",
+    "@nestjs/core": "^9.0.0",
+    "@nestjs/passport": "^9.0.0",
+    "passport": "^0.6.0"
+  }
+}

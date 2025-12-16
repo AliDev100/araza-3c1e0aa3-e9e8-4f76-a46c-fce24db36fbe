@@ -3,11 +3,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AuditLog } from '../entities/audit-log.entity';
 import { AuthGuard } from '@nestjs/passport';
-import { RolesGuard } from '@secure-rbac/auth';
 import { Roles } from '@secure-rbac/auth';
 import { Role } from '@secure-rbac/data';
 
-@UseGuards(AuthGuard('jwt'), RolesGuard)
+@UseGuards(AuthGuard('jwt'))
 @Controller('audit-log')
 export class AuditController {
   constructor(@InjectRepository(AuditLog) private repo: Repository<AuditLog>) {}

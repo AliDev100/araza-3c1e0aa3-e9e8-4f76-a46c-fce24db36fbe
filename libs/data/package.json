@@ -1,0 +1,7 @@
+{
+  "name": "@secure-rbac/data",
+  "version": "0.0.1",
+  "private": true,
+  "main": "../../../libs/data/src/index.ts",
+  "types": "../../../libs/data/src/index.ts"
+}

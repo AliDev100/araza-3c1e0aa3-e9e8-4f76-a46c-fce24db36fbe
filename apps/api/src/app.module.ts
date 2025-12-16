@@ -1,45 +1,74 @@
 import { Module } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+import { APP_GUARD, Reflector } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
+
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { TasksModule } from './tasks/tasks.module';
 import { AuditModule } from './audit/audit.module';
+
 import { User } from './entities/user.entity';
 import { Organization } from './entities/organization.entity';
 import { Task } from './entities/task.entity';
 import { AuditLog } from './entities/audit-log.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 
+// ⬇️ Guards from shared auth library
+import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
+
 @Module({
   imports: [
     TypeOrmModule.forRootAsync({
       useFactory: () => {
         const dbUrl = process.env.DATABASE_URL;
+
         if (dbUrl) {
-          // Postgres connection via DATABASE_URL
+          // PostgreSQL (production)
           return {
             type: 'postgres',
             url: dbUrl,
             entities: [User, Organization, Task, AuditLog, RefreshToken],
             synchronize: false,
             logging: false,
-            ssl: process.env.PGSSL === 'true'
-          } as any;
+            ssl: process.env.PGSSL === 'true',
+          };
         }
+
+        // SQLite (local/dev)
         return {
           type: 'sqlite',
           database: process.env.SQLITE_DB || 'apps/api/var/db.sqlite',
           entities: [User, Organization, Task, AuditLog, RefreshToken],
           synchronize: true,
-          logging: false
-        } as any;
-      }
+          logging: false,
+        };
+      },
     }),
+
     AuthModule,
     UsersModule,
     TasksModule,
-    AuditModule
-  ]
+    AuditModule,
+  ],
+
+  providers: [
+    // Provide global JwtAuthGuard (it will skip routes marked @Public())
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    // JWT guard is applied globally (skips @Public routes)
+    // Provide APP_GUARDs via factories so we can inject Reflector and avoid DI issues
+    {
+      provide: APP_GUARD,
+      useFactory: (reflector: Reflector) => new RolesGuard(reflector),
+      inject: [Reflector],
+    },
+    {
+      provide: APP_GUARD,
+      useFactory: (reflector: Reflector) => new PermissionsGuard(reflector),
+      inject: [Reflector],
+    },
+  ],
 })
 export class AppModule {}

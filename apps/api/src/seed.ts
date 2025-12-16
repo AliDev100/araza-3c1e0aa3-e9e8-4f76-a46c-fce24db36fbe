@@ -22,13 +22,11 @@ async function run() {
   const org = orgRepo.create({ name: 'Default Org' });
   await orgRepo.save(org);
 
-  const owner = userRepo.create({ email: 'owner@example.com', passwordHash: await bcrypt.hash('password', 10), role: Role.Owner, organization: org });
+  const owner = userRepo.create({ email: 'owner@gmail.com', passwordHash: await bcrypt.hash('password123', 10), role: Role.Owner, organization: org });
   await userRepo.save(owner);
-
-  const admin = userRepo.create({ email: 'admin@example.com', passwordHash: await bcrypt.hash('password', 10), role: Role.Admin, organization: org });
+  const admin = userRepo.create({ email: 'admin@gmail.com', passwordHash: await bcrypt.hash('password123', 10), role: Role.Admin, organization: org });
   await userRepo.save(admin);
-
-  const viewer = userRepo.create({ email: 'viewer@example.com', passwordHash: await bcrypt.hash('password', 10), role: Role.Viewer, organization: org });
+  const viewer = userRepo.create({ email: 'viewer@gmail.com', passwordHash: await bcrypt.hash('password123', 10), role: Role.Viewer, organization: org });
   await userRepo.save(viewer);
 
   const t1 = taskRepo.create({ title: 'Sample Task', description: 'Seeded task', category: TaskCategory.Work, status: TaskStatus.Todo, organization: org, createdBy: owner });

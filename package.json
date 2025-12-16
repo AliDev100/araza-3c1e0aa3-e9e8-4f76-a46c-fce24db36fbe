@@ -11,5 +11,8 @@
     "start:api": "npm --prefix ./apps/api run start:dev",
     "start:dashboard": "echo 'Start dashboard with Angular CLI'",
     "start": "npm run start:api"
+  },
+  "dependencies": {
+    "@nestjs/platform-express": "^11.1.9"
   }
 }

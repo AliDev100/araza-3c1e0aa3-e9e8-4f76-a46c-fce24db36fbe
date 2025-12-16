@@ -1,14 +1,9 @@
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { AppModule } from './app/app.module';
-
-platformBrowserDynamic()
-  .bootstrapModule(AppModule)
-  .catch(err => console.error(err));
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { enableProdMode } from '@angular/core';
 import { AppModule } from './app/app.module';
 
-if (process.env.NODE_ENV === 'production') {
+const isProd = (window as any).process?.env?.NODE_ENV === 'production';
+if (isProd) {
   enableProdMode();
 }
 

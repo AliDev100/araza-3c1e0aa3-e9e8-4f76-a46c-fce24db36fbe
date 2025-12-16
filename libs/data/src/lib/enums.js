@@ -6,17 +6,17 @@ var Role;
     Role["Owner"] = "Owner";
     Role["Admin"] = "Admin";
     Role["Viewer"] = "Viewer";
-})(Role = exports.Role || (exports.Role = {}));
+})(Role || (exports.Role = Role = {}));
 var TaskCategory;
 (function (TaskCategory) {
     TaskCategory["Work"] = "Work";
     TaskCategory["Personal"] = "Personal";
     TaskCategory["Other"] = "Other";
-})(TaskCategory = exports.TaskCategory || (exports.TaskCategory = {}));
+})(TaskCategory || (exports.TaskCategory = TaskCategory = {}));
 var TaskStatus;
 (function (TaskStatus) {
     TaskStatus["Todo"] = "Todo";
     TaskStatus["InProgress"] = "InProgress";
     TaskStatus["Done"] = "Done";
-})(TaskStatus = exports.TaskStatus || (exports.TaskStatus = {}));
+})(TaskStatus || (exports.TaskStatus = TaskStatus = {}));
 //# sourceMappingURL=enums.js.map
