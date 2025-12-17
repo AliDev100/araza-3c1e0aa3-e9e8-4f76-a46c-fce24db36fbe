@@ -24,8 +24,12 @@ export class UsersController {
   @Public()
   @Get('debug')
   async debug() {
-    const all = await this.users['repo'].find({ select: ['id', 'email', 'role'] }).catch(() => []);
-    return all;
+    try {
+      return await this.users.findAll();
+    } catch (err) {
+      console.error('UsersController.debug error', err);
+      return [];
+    }
   }
 
   // Owner can create Admin users within their org

@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { TasksModule } from './tasks/tasks.module';
 import { AuditModule } from './audit/audit.module';
+import { DebugController } from './debug.controller';
 
 import { User } from './entities/user.entity';
 import { Organization } from './entities/organization.entity';
@@ -70,5 +71,6 @@ import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
       inject: [Reflector],
     },
   ],
+  controllers: [DebugController],
 })
 export class AppModule {}

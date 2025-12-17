@@ -30,4 +30,9 @@ export class UsersService {
     const user = this.repo.create({ email, passwordHash: hash, role: 'Viewer' as any, organization: org });
     return this.repo.save(user);
   }
+
+  // Return minimal user list for debug purposes
+  findAll() {
+    return this.repo.find({ select: ['id', 'email', 'role'] as any });
+  }
 }

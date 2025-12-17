@@ -94,8 +94,14 @@ export class AuthService {
     try {
       console.log('AuthService.login for', user?.email);
       const accessToken = this.signPayload(user);
-      const refreshToken = await this.createRefreshToken(user);
-      return { accessToken, refreshToken };
+      let refreshToken: string | null = null;
+      try {
+        refreshToken = await this.createRefreshToken(user);
+      } catch (err) {
+        // Log but don't fail login if refresh token storage fails
+        console.error('AuthService.login: failed to create refresh token, proceeding with access token only', err);
+      }
+      return refreshToken ? { accessToken, refreshToken } : { accessToken };
     } catch (err) {
       console.error('AuthService.login error for', user?.email, err);
       throw err;
