@@ -5,27 +5,27 @@ import { IS_PUBLIC_KEY } from './public.decorator';
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
-	// Make reflector optional to avoid DI lifecycle issues in some setups
-	constructor(private reflector?: Reflector) {
+	constructor(private reflector: Reflector) {
 		super();
 	}
 
 	canActivate(context: ExecutionContext) {
+		const handler = context.getHandler();
+		const clazz = context.getClass();
+		const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+			handler,
+			clazz,
+		]);
 		try {
-			const isPublic = this.reflector
-				? this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
-					  context.getHandler(),
-					  context.getClass(),
-				  ])
-				: false;
-			if (isPublic) return true;
-		} catch (err) {
-			// ignore reflector errors and continue to auth
+			const req = context.switchToHttp().getRequest();
+			console.log('[JwtAuthGuard] canActivate:', 'handler=', handler?.name || '<anon>', 'class=', clazz?.name || '<anon>', 'isPublic=', isPublic, 'path=', req?.url || req?.originalUrl);
+		} catch (e) {
+			console.log('[JwtAuthGuard] canActivate metadata check', { handler: handler?.name, class: clazz?.name, isPublic });
 		}
-		return (super.canActivate(context) as any) || false;
+		if (isPublic) return true;
+		return super.canActivate(context) as any;
 	}
 
-	// Provide clearer Unauthorized behavior
 	handleRequest(err: any, user: any, info: any) {
 		if (err || !user) {
 			throw err || new UnauthorizedException();

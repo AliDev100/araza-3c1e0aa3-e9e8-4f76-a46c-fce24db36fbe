@@ -69,9 +69,9 @@ async function bootstrap() {
     // ignore if adapter not available
   }
   const port = process.env.PORT ? Number(process.env.PORT) : 3333;
-  // bind to 0.0.0.0 to avoid IPv6-only binding on some Windows setups
-  await app.listen(port, '0.0.0.0');
-  console.log('API listening on http://0.0.0.0:' + port);
+  // bind to localhost for proper Windows compatibility
+  await app.listen(port, 'localhost');
+  console.log('API listening on http://localhost:' + port);
 }
 
 bootstrap().catch((err) => {

@@ -13,6 +13,7 @@ export class AuthController {
   constructor(private auth: AuthService) {}
 
   @Post('login')
+  @Public()
   async login(@Body() dto: LoginDto) {
     console.log('AuthController.login request for', dto?.email);
     try {
@@ -32,6 +33,7 @@ export class AuthController {
   }
 
   @Post('signup')
+  @Public()
   async signup(@Body() dto: LoginDto) {
     // public signup: creates a Viewer account
     const existing = await this.auth.users.findByEmail(dto.email).catch(() => null);
@@ -41,11 +43,13 @@ export class AuthController {
   }
 
   @Post('refresh')
+  @Public()
   async refresh(@Body() body: RefreshDto) {
     return this.auth.refresh(body.refreshToken);
   }
 
   @Post('logout')
+  @Public()
   async logout(@Body() body: RefreshDto) {
     await this.auth.revokeRefreshToken(body.refreshToken);
     return { success: true };

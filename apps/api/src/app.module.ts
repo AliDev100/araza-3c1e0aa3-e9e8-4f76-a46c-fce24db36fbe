@@ -53,18 +53,19 @@ import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
   ],
 
   providers: [
-    // Provide global JwtAuthGuard (it will skip routes marked @Public())
+    // Provide global JwtAuthGuard with Reflector injected
     {
       provide: APP_GUARD,
-      useClass: JwtAuthGuard,
+      useFactory: (reflector: Reflector) => new JwtAuthGuard(reflector),
+      inject: [Reflector],
     },
-    // JWT guard is applied globally (skips @Public routes)
-    // Provide APP_GUARDs via factories so we can inject Reflector and avoid DI issues
+    // Provide RolesGuard
     {
       provide: APP_GUARD,
       useFactory: (reflector: Reflector) => new RolesGuard(reflector),
       inject: [Reflector],
     },
+    // Provide PermissionsGuard
     {
       provide: APP_GUARD,
       useFactory: (reflector: Reflector) => new PermissionsGuard(reflector),
