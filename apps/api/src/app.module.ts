@@ -30,7 +30,7 @@ import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
             url: dbUrl,
             entities: [User, Organization, Task, AuditLog, RefreshToken],
             synchronize: false,
-            logging: false,
+            logging: true,
             ssl: process.env.PGSSL === 'true',
           };
         }
@@ -41,7 +41,7 @@ import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
           database: process.env.SQLITE_DB || 'apps/api/var/db.sqlite',
           entities: [User, Organization, Task, AuditLog, RefreshToken],
           synchronize: true,
-          logging: false,
+          logging: true,
         };
       },
     }),

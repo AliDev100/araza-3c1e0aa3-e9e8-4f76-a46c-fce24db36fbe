@@ -22,11 +22,13 @@ describe('E2E Tasks', () => {
     await app.init();
     server = app.getHttpServer();
 
-    // initialize DataSource to seed directly (create a dedicated DataSource for test)
-    ds = new DataSource({ type: 'sqlite', database: process.env.SQLITE_DB || 'apps/api/var/db.sqlite', entities: [User, Organization, Task, AuditLog], synchronize: true });
-    await ds.initialize();
+    // use the application's DataSource so seeds and app share the same connection
+    ds = app.get(DataSource) as DataSource;
+    // ensure schema exists
+    if (!ds.isInitialized) await ds.initialize();
 
-    // clear existing
+    // clear existing relevant tables to ensure a clean state
+    await ds.getRepository(Task).clear();
     await ds.getRepository(User).clear();
     await ds.getRepository(Organization).clear();
 

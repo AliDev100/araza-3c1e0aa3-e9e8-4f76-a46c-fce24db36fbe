@@ -18,29 +18,43 @@ export class TasksService {
 
   async create(dto: CreateTaskDto, user: User) {
     if (user.role === Role.Viewer) throw new ForbiddenException();
+    console.log('[TasksService.create] user:', user?.id, 'orgId:', user?.organization?.id, 'role:', user?.role);
+    // Ensure we use entities loaded by this connection's managers to avoid cross-connection objects
+    const orgId = (user as any).organization?.id || (user as any).orgId;
+    const orgEntity = await this.orgRepo.findOne({ where: { id: orgId } });
+    const userEntity = await this.repo.manager.getRepository(User).findOne({ where: { id: user.id }, relations: ['organization'] });
+    console.log('[TasksService.create] resolved entities:', !!orgEntity, !!userEntity);
     const task = this.repo.create({
       title: dto.title,
       description: dto.description,
       category: dto.category,
       status: 'Todo',
-      organization: user.organization,
-      createdBy: user
+      organization: orgEntity as any,
+      createdBy: userEntity as any,
     } as any);
-    const saved = await this.repo.save(task);
+    console.log('[TasksService.create] task to save:', task);
+    let saved: any;
+    try {
+      saved = await this.repo.save(task);
+    } catch (err) {
+      console.error('[TasksService.create] save error:', err);
+      throw err;
+    }
     await this.auditRepo.save({ userId: user.id, action: 'create', resource: 'task', resourceId: (saved as any).id } as any);
     return saved;
   }
 
   async list(user: User) {
     // viewers and admins can see tasks in their organization only
-    return this.repo.find({ where: { organization: { id: user.organization.id } }, relations: ['createdBy'] });
+    const orgId = (user as any).organization?.id || (user as any).orgId;
+    return this.repo.find({ where: { organization: { id: orgId } }, relations: ['createdBy'] });
   }
 
   async update(id: string, dto: UpdateTaskDto, user: User) {
     const task = await this.repo.findOne({ where: { id }, relations: ['organization', 'createdBy'] });
     if (!task) throw new NotFoundException();
     if (user.role === Role.Viewer) throw new ForbiddenException();
-    if (task.organization.id !== user.organization.id) throw new ForbiddenException();
+    if (task.organization.id !== ((user as any).organization?.id || (user as any).orgId)) throw new ForbiddenException();
     // Only owner or admin or creator can edit
     if (user.role === Role.Admin && task.createdBy.id !== user.id) {
       // admins can edit tasks but we enforce org scope only
@@ -55,7 +69,7 @@ export class TasksService {
     const task = await this.repo.findOne({ where: { id }, relations: ['organization', 'createdBy'] });
     if (!task) throw new NotFoundException();
     if (user.role === Role.Viewer) throw new ForbiddenException();
-    if (task.organization.id !== user.organization.id) throw new ForbiddenException();
+    if (task.organization.id !== ((user as any).organization?.id || (user as any).orgId)) throw new ForbiddenException();
     await this.repo.remove(task);
     await this.auditRepo.save({ userId: user.id, action: 'delete', resource: 'task', resourceId: id } as any);
     return { success: true };
@@ -64,7 +78,8 @@ export class TasksService {
   async reorder(ids: string[], user: User) {
     if (user.role === Role.Viewer) throw new ForbiddenException();
     // only allow reordering within the same organization
-    const tasks = await this.repo.find({ where: { organization: { id: user.organization.id } } });
+    const orgId = (user as any).organization?.id || (user as any).orgId;
+    const tasks = await this.repo.find({ where: { organization: { id: orgId } } });
     const map = new Map(tasks.map(t => [t.id, t]));
     const toSave: Task[] = [];
     for (let i = 0; i < ids.length; i++) {
