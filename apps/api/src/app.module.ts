@@ -45,7 +45,6 @@ import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
         };
       },
     }),
-
     AuthModule,
     UsersModule,
     TasksModule,
@@ -53,25 +52,26 @@ import { RolesGuard, PermissionsGuard, JwtAuthGuard } from '@secure-rbac/auth';
   ],
 
   providers: [
-    // Provide global JwtAuthGuard with Reflector injected
+    // ✅ JwtAuthGuard with proper Reflector injection
     {
       provide: APP_GUARD,
       useFactory: (reflector: Reflector) => new JwtAuthGuard(reflector),
       inject: [Reflector],
     },
-    // Provide RolesGuard
+    // ✅ RolesGuard with proper Reflector injection
     {
       provide: APP_GUARD,
       useFactory: (reflector: Reflector) => new RolesGuard(reflector),
       inject: [Reflector],
     },
-    // Provide PermissionsGuard
+    // ✅ PermissionsGuard with proper Reflector injection
     {
       provide: APP_GUARD,
       useFactory: (reflector: Reflector) => new PermissionsGuard(reflector),
       inject: [Reflector],
     },
   ],
+
   controllers: [DebugController],
 })
 export class AppModule {}

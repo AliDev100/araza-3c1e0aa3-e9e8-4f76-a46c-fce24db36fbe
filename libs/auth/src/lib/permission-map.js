@@ -7,6 +7,7 @@ exports.PERMISSION_MAP = {
     'task.create': data_1.Role.Admin,
     'task.update': data_1.Role.Admin,
     'task.delete': data_1.Role.Admin,
+    'task.reorder': data_1.Role.Admin,
     'task.view': data_1.Role.Viewer,
     'audit.view': data_1.Role.Owner
 };

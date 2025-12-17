@@ -6,7 +6,6 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import xss from 'xss-clean';
 import mongoSanitize from 'express-mongo-sanitize';
-import * as fs from 'fs';
 import * as path from 'path';
 
 async function bootstrap() {
@@ -25,7 +24,7 @@ async function bootstrap() {
         // ignore file write errors
       }
     } catch (e) {
-      console.warn('req logger failed', e?.message || e);
+      console.warn('req logger failed', (e as any)?.message || e);
     }
     next();
   });
@@ -46,7 +45,7 @@ async function bootstrap() {
       res.json({ ok: true });
     });
   } catch (e) {
-    console.warn('Could not register raw express route', e?.message || e);
+    console.warn('Could not register raw express route', (e as any)?.message || e);
   }
   // Register an express error handler to log any uncaught errors
   try {

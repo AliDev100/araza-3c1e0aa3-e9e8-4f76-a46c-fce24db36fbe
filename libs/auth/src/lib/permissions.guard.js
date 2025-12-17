@@ -45,9 +45,9 @@ let PermissionsGuard = class PermissionsGuard {
         return false;
     }
 };
-exports.PermissionsGuard = PermissionsGuard;
-exports.PermissionsGuard = PermissionsGuard = __decorate([
+PermissionsGuard = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [core_1.Reflector])
 ], PermissionsGuard);
+exports.PermissionsGuard = PermissionsGuard;
 //# sourceMappingURL=permissions.guard.js.map

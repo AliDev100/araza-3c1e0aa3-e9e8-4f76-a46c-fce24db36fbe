@@ -14,7 +14,6 @@ const class_validator_1 = require("class-validator");
 const enums_1 = require("./enums");
 class LoginDto {
 }
-exports.LoginDto = LoginDto;
 __decorate([
     (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
@@ -23,9 +22,9 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], LoginDto.prototype, "password", void 0);
+exports.LoginDto = LoginDto;
 class CreateTaskDto {
 }
-exports.CreateTaskDto = CreateTaskDto;
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsString)(),
@@ -40,9 +39,9 @@ __decorate([
     (0, class_validator_1.IsEnum)(enums_1.TaskCategory),
     __metadata("design:type", String)
 ], CreateTaskDto.prototype, "category", void 0);
+exports.CreateTaskDto = CreateTaskDto;
 class UpdateTaskDto {
 }
-exports.UpdateTaskDto = UpdateTaskDto;
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
@@ -58,4 +57,5 @@ __decorate([
     (0, class_validator_1.IsEnum)(enums_1.TaskStatus),
     __metadata("design:type", String)
 ], UpdateTaskDto.prototype, "status", void 0);
+exports.UpdateTaskDto = UpdateTaskDto;
 //# sourceMappingURL=dtos.js.map

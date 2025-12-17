@@ -7,18 +7,18 @@ export class TasksService {
   constructor(private http: HttpClient) {}
 
   list(): Observable<any[]> {
-    return this.http.get<any[]>('/api/tasks');
+    return this.http.get<any[]>('http://localhost:3333/api/tasks');
   }
 
   create(payload: { title: string; category: string }) {
-    return this.http.post('/api/tasks', payload);
+    return this.http.post('http://localhost:3333/api/tasks', payload);
   }
 
   delete(id: string) {
-    return this.http.delete(`/api/tasks/${id}`);
+    return this.http.delete(`http://localhost:3333/api/tasks/${id}`);
   }
 
   reorder(ids: string[]) {
-    return this.http.post('/api/tasks/reorder', { ids });
+    return this.http.post('http://localhost:3333/api/tasks/reorder', { ids });
   }
 }

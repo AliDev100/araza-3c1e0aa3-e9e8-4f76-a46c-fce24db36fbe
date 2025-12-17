@@ -18,6 +18,7 @@ __exportStar(require("./lib/roles"), exports);
 __exportStar(require("./lib/decorators"), exports);
 __exportStar(require("./lib/guards"), exports);
 __exportStar(require("./lib/jwt-auth.guard"), exports);
+__exportStar(require("./lib/public.decorator"), exports);
 __exportStar(require("./lib/permission-map"), exports);
 __exportStar(require("./lib/permissions.decorator"), exports);
 __exportStar(require("./lib/permissions.guard"), exports);
